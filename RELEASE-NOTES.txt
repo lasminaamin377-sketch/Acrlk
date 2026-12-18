@@ -1,0 +1,29 @@
+ACORLINK 0.8.0 (ACOR + AndroLink)
+- AndroLink v2 digabung: Patchbay 8x8 (:8899), Router + Monitor Mixer (:8898), biner native asli dibungkus ke APK, dipasang otomatis lewat root. Tanpa Termux.
+- Server lokal dikunci: hanya WebView ACORLINK (cookie token + cek Host) yang boleh menyetir routing.
+- Pipeline: rantai 15 unit (13 baru: dc block, low cut, noise gate, kompresor, drive, lebar stereo, balance, balik fase, tukar L/R, mono, delay, high cut, limiter), urutan bisa digeser.
+- Pipeline: sumber ALSA (acor_src) dan tujuan ALSA (acor_sink), selain aplikasi/perangkat Android.
+- Pengaturan MIX/EQ 0.7.x dimigrasi otomatis. Peta Jalur menampilkan unit aktif di rantai.
+- Layar utama: bagian ACORLINK (nyalakan server, buka Patchbay/Router, pasang ulang biner), unit baru di daftar unit.
+- Catatan: belum diuji build penuh/di perangkat; lihat README.
+
+ACOR 0.7.2
+- Peta ditulis ulang: kotak polos, garis lurus tipis HANYA untuk jalur yang pasti, tanpa animasi, gambar ulang hanya saat data berubah.
+- Tebakan tujuan suara (guessOutputs) dihapus. Tujuan tidak diketahui ditulis "tidak diketahui" dan tidak digaris.
+- Sumber peta bisa ditambah dump sistem (audio_flinger, dumpsys audio, ps) lewat root dulu lalu Shizuku. Tombol SALIN DUMP MENTAH untuk memeriksa format dump.
+- Unit Pipeline tampil sebagai titik yang bekerja di tengah peta.
+- Ketuk garis: jadi tebal dan menyebut sumber kepastiannya.
+
+ACOR 0.7.1
+- Pelaksana shell tunggal (ShellRunner): root dulu, lalu Shizuku, lalu shell biasa. Satu pekerjaan sekali jalan; tombol diagnostik mati saat berjalan.
+- Hasil diagnostik disimpan di luar activity (DiagStore): tahan putar layar dan tahan proses dimatikan.
+- 30 catch kosong diganti pencatatan ke AcorLog.
+- Laporan Shizuku tidak lagi tercetak ganda.
+
+ACOR 0.7.0
+- PIPELINE baru: AMBIL (suara satu aplikasi pilihan) -> OLAH (unit ACOR MIX, ACOR EQ) -> KELUAR (satu perangkat tujuan).
+- Penangkapan per aplikasi lewat AudioPlaybackCapture (Android 10+), izin layar diminta sekali tiap mulai.
+- Penunjuk MASUK / KELUAR dan hitungan frame: bukti suara benar-benar lewat.
+- Fail-safe: ACOR tidak mengubah rute sistem; jika pipeline berhenti atau gagal, aplikasi sumber tetap normal.
+- Catatan galat dalam aplikasi + penangkap crash (disimpan ke berkas), tombol SALIN LOG.
+- Semua fitur 0.6.0 dipertahankan.
