@@ -1,1 +1,46 @@
-https://github.com/WalkaAn/BMeQkey
+name: Extract zip
+
+on:
+  push:
+    paths:
+      - '*.zip'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  extract:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: Ekstrak zip terbaru ke root repo
+        shell: bash
+        run: |
+          set -euo pipefail
+          Z="$(ls *.zip 2>/dev/null | sort -V | tail -n1 || true)"
+          test -n "$Z" || { echo "Tidak ada zip di root repo"; exit 2; }
+          echo "Zip: $Z"
+          unzip -tq "$Z"
+          X="$RUNNER_TEMP/zx"
+          rm -rf "$X" && mkdir -p "$X"
+          unzip -q "$Z" -d "$X"
+          TOP="$X"
+          if [ "$(find "$X" -mindepth 1 -maxdepth 1 | wc -l)" = "1" ] && [ -d "$(find "$X" -mindepth 1 -maxdepth 1)" ]; then
+            TOP="$(find "$X" -mindepth 1 -maxdepth 1)"
+          fi
+          rsync -a --exclude='.github/workflows/***' "$TOP"/ ./
+          git config user.name "github-actions"
+          git config user.email "github-actions@users.noreply.github.com"
+          git add -A
+          git reset -q HEAD -- .github/workflows/
+          if git diff --cached --quiet; then
+            echo "Tidak ada perubahan"
+          else
+            git commit -m "Ekstrak $Z"
+            git push origin HEAD:main
+          fi
